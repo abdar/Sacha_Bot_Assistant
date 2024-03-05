@@ -10,7 +10,7 @@ def home():
     if request.method == 'POST':
         print("-----------------say someting---------------------")
         Sacha.talk()
-        print("--------------------------------------------------")
+        print("-----------------say someting---------------------")
     return render_template('home.html')
 
 # @app.route('/start_talking', methods=['GET'])

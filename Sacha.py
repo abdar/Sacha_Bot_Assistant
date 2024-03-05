@@ -38,21 +38,25 @@ def talk():
                 audio = recog.listen(source)
                 try:
                     text = recog.recognize_google(audio, language='en')
-                    print("You said: " + text)
+                    # print("You said: " + text)
                     break
                 except sr.UnknownValueError:
                     print("Sorry, I could not understand what you said.")
         list_text.append({"role": "user", "content":text })
-        print(text)
+        print("User said: ",text)
 
         response = client.chat.completions.create(
         model="gpt-3.5-turbo",
         messages=list_text,
+        n=1,
+        max_tokens=700,
+        temperature=0.6,
+        presence_penalty=0.6,        
         
         )
 
         for i in response.choices:
-            print(i.message.content)
+            print("Assistance: ",i.message.content)
 
         mytext = response.choices[0].message.content
         list_text.append({"role": "system", "content":mytext})
@@ -60,3 +64,5 @@ def talk():
 
         audio.save("example.mp3")
         play_mp3("example.mp3")
+
+talk()
