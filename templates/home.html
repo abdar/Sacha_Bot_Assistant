@@ -8,15 +8,16 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 
 <style>
-    /* Navbar */
-    body {font-family: Arial, Helvetica, sans-serif;}
+  /* Navbar */
+  body {font-family: Arial, Helvetica, sans-serif; margin: 0;}
 
     .navbar {
     width: 100%;
-    background-color: #555;
+    background-color: #9f1c1cca;
     overflow: auto;
     }
 
+  /* in navbar */
     .navbar a {
     float: left;
     padding: 12px;
@@ -26,11 +27,11 @@
     }
 
     .navbar a:hover {
-    background-color: #000;
+    background-color: #ffffffca;
     }
 
     .active {
-    background-color: #04AA6D;
+    background-color: #646464ca;
     }
 
     @media screen and (max-width: 500px) {
@@ -88,12 +89,12 @@
       box-shadow: 0 0 30px 5px rgba(255, 255, 255, 0.75);
     }
 
-    /* main {
+    main {
       position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
-    } */
+    } 
 
     main>div {
       display: inline-block;
@@ -103,7 +104,7 @@
       background: currentColor;
       transform: scaleY(.5);
       opacity: .25;
-    }
+    } 
 
     main.error {
       color: #f7451d;
@@ -117,39 +118,28 @@
       position: fixed;
       top: 60%;
       width: 100vw;
-      padding-left: 20vw;
-      padding-right: 20vw;
+      /* padding-left: 20vw;
+      padding-right: 20vw; */
       font-size: x-large;
     }
   </style>
 </head>
 
-<body style="background-color:rgb(2, 2, 2);">
+<!-- <body style="background-color:rgb(249, 249, 249);"> -->
+<body>
 
     <div class="navbar">
-        <a class="active" href="#"><i class="fa fa-fw fa-home"></i> Home</a> 
-        <a href="#"><i class="fa fa-fw fa-search"></i> Search</a> 
-        <a href="#"><i class="fa fa-fw fa-envelope"></i> Contact</a> 
-        <a href="#"><i class="fa fa-fw fa-user"></i> Login</a>
+        <a class="active" href="#"><i class="fa fa-fw fa-home"></i> Sacha</a> 
     </div>
 
     <main>
-        <button onclick="init()">start</button>
-        <button id="startButton">Start Talking</button>
+      <form method="post">
+        <button>start</button>
+        <button id="startButton">Start </button>
+      </form>
     </main>
 
     <div id="transcript"></div>
-
-    <script>
-        // JavaScript to handle button click event
-        document.getElementById('startButton').addEventListener('click', function() {
-            // Make an AJAX request to start_talking route
-            fetch('/start_talking')
-                .then(response => response.json())
-                .then(data => console.log(data))
-                .catch(error => console.error('Error:', error));
-        });
-    </script>
 
 </body>
 </style>
