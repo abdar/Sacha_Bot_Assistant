@@ -8,14 +8,20 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 
 <style>
+
   /* Navbar */
   body {font-family: Arial, Helvetica, sans-serif; margin: 0;}
 
-    .navbar {
-    width: 100%;
-    background-color: #9f1c1cca;
-    overflow: auto;
-    }
+  .navbar {
+  width: 100%; /* Make the navbar span the entire width */
+  background-color: #9f1c1cca;
+  overflow: auto;
+  position: fixed; 
+  top: 0;
+  transition: top 0.3s; 
+  z-index: 999; 
+}
+
 
   /* in navbar */
     .navbar a {
@@ -23,7 +29,7 @@
     padding: 12px;
     color: white;
     text-decoration: none;
-    font-size: 17px;
+    font-size: 30px;
     }
 
     .navbar a:hover {
@@ -38,7 +44,12 @@
     .navbar a {
         float: none;
         display: block;
+      }
     }
+
+    @keyframes moveRight {
+            0% { margin-left: 0; }
+            100% { margin-left: calc(100% - 100px); }
     }
 
     /* interface and waves */
@@ -82,7 +93,7 @@
     /* active button */
     .joinBtn:active {
         box-shadow: 2px 2px 5px #5cfc4dbf;
-    }
+    } 
 
     /* button shadow */
     button:hover {
@@ -125,17 +136,16 @@
   </style>
 </head>
 
-<!-- <body style="background-color:rgb(249, 249, 249);"> -->
 <body>
 
     <div class="navbar">
-        <a class="active" href="#"><i class="fa fa-fw fa-home"></i> Sacha</a> 
+        <a class="active" href="{{ url_for('home') }}"><i class="fas fa-street-view"></i>Sacha</a> 
     </div>
 
     <main>
       <form method="post">
-        <button>start</button>
-        <button id="startButton">Start </button>
+        <!-- <button onclick="init()">start</button> -->
+        <button onclick="init()"; id="startButton">Start </button>
       </form>
     </main>
 
