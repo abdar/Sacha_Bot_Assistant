@@ -28,11 +28,9 @@ def play_mp3(file_path):
         pygame.mixer.quit()
         pygame.quit()
 
-sr.Microphone.list_microphone_names()
-mic = sr.Microphone(9)
-recog = sr.Recognizer()
 list_text = []
 def talk():
+        recog = sr.Recognizer()
         with sr.Microphone() as source:
             while True:
                 audio = recog.listen(source)
@@ -64,5 +62,3 @@ def talk():
 
         audio.save("example.mp3")
         play_mp3("example.mp3")
-
-talk()
